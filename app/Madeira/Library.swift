@@ -8328,7 +8328,10 @@ enum LibraryKeyboard {
     }
 }
 final class LibraryKeyboardWindow: UIWindow {
-    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? { nil }
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        guard let editor = subviews.first(where: { $0 is KoreanInputBridge }) else { return nil }
+        return editor.hitTest(editor.convert(point, from: self), with: event)
+    }
 }
 final class LibraryKeyInput: UIView, UIKeyInput {
     override var keyCommands: [UIKeyCommand]? {
@@ -8357,6 +8360,7 @@ final class LibraryKeyInput: UIView, UIKeyInput {
         let scroll = UIScrollView(frame: CGRect(x: 0, y: 0, width: 650, height: 52)); scroll.backgroundColor = .secondarySystemBackground
         let row = UIStackView(); row.axis = .horizontal; row.spacing = 5
         accessoryRow = row
+        row.addArrangedSubview(KoreanInputBridge.button(for: self))
         for (title, key) in DesktopKeys.accessory {
             let button = UIButton(type: .system); button.configuration = .tinted(); button.setTitle(title, for: .normal)
             button.widthAnchor.constraint(greaterThanOrEqualToConstant: 48).isActive = true

@@ -1317,7 +1317,9 @@ final class HardwareInput: ObservableObject {
     /// Another text input (a text field, a text view) is first responder. The
     /// game view's own text bridge is the program's, not "elsewhere".
     private func typingElsewhere() -> Bool {
-        guard Self.focusEnabled, let fr = FirstResponder.current else { return false }
+        guard let fr = FirstResponder.current else { return false }
+        if fr is KoreanCompositionField { return true }
+        guard Self.focusEnabled else { return false }
         return fr !== MetalBackedView.keyboardTarget && !(fr is LibraryKeyInput) && fr is UIKeyInput
     }
 
@@ -1451,6 +1453,12 @@ final class HardwareInput: ObservableObject {
     /// Read only in response to an explicit paste gesture, never on a timer.
     func pasteClipboard() {
         guard canPaste, let text = UIPasteboard.general.string else { return }
+        paste(text)
+    }
+
+    // Use the existing paced Unicode queue without accessing UIPasteboard.
+    func sendComposedText(_ text: String) {
+        refreshFocus("composition")
         paste(text)
     }
 

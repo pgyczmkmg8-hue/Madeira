@@ -776,6 +776,7 @@ struct madeira_game_locale {
 };
 
 static const struct madeira_game_locale madeira_game_locales[] = {
+    { "ko", "ko_KR.UTF-8", { "ko_KR" }, 949, NULL, NULL, NULL },
     { "ja",    "ja_JP.UTF-8", { "ja" },             932, "fonts-ja", "NotoSansJP-Regular.otf", "Noto Sans JP" },
     /* One font for both: Noto Sans SC has every character of GBK and Big5. */
     { "zh-CN", "zh_CN.UTF-8", { "zh_CN", "zh_SG" }, 936, "fonts-zh", "NotoSansSC-Regular.otf", "Noto Sans SC" },
@@ -858,7 +859,7 @@ static NSArray<NSString *> *madeira_game_locale_font_names(const struct madeira_
 static void madeira_game_locale_prefix(NSString *prefix)
 {
     const struct madeira_game_locale *l = madeira_game_locale();
-    if (!l) return;
+    if (!l || !l->font_file) return; /* Korean uses game-provided fonts. */
     extern void ws_log(const char *fmt, ...);
     NSFileManager *fm = [NSFileManager defaultManager];
 

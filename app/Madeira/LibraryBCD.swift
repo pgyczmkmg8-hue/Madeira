@@ -102,7 +102,7 @@ enum BCDLaunch {
     /// line there still applies.
     static func applyGameLocale(_ locale: LibraryPrefs.GameLocale?) {
         unsetenv("MADEIRA_JAPANESE")   // the older name, from an earlier launch's config line
-        if let lc = getenv("LC_ALL").map({ String(cString: $0) }), lc.hasPrefix("ja") || lc.hasPrefix("zh") {
+        if let lc = getenv("LC_ALL").map({ String(cString: $0) }), lc.hasPrefix("ja") || lc.hasPrefix("zh") || lc.hasPrefix("ko_KR") {
             unsetenv("LC_ALL"); unsetenv("LANG"); unsetenv("MADEIRA_NLS_EXTRA")
         }
         if let locale { setenv("MADEIRA_GAME_LOCALE", locale.rawValue, 1) } else { unsetenv("MADEIRA_GAME_LOCALE") }

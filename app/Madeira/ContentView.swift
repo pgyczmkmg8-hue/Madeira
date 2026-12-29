@@ -135,6 +135,15 @@ final class MetalBackedView: UIView {
     // Wine as a virtual-key sequence (winios_post_key → send_hardware_message
     // → WM_KEYDOWN/WM_CHAR). Lets the user type into Windows dialogs (e.g.
     // Run) directly instead of relying on the browse list.
+    private lazy var compositionBar: UIView = {
+        let bar = UIView(frame: CGRect(x: 0, y: 0, width: 320, height: 48))
+        bar.backgroundColor = .secondarySystemBackground
+        let button = KoreanInputBridge.button(for: self)
+        button.frame = CGRect(x: 12, y: 2, width: 112, height: 44)
+        bar.addSubview(button)
+        return bar
+    }()
+    override var inputAccessoryView: UIView? { compositionBar }
     static weak var keyboardTarget: MetalBackedView?
     override var canBecomeFirstResponder: Bool { true }
     override var keyCommands: [UIKeyCommand]? {

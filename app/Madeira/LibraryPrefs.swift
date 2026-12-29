@@ -48,15 +48,16 @@ enum LibraryPrefs {
     /// "Windows language": the locale and code page Wine runs the game with, and a font of that language
     /// (MADEIRA_GAME_LOCALE, WineProcessBridge.m madeira_game_locales). nil is Automatic, the device's language.
     enum GameLocale: String, CaseIterable {
-        case japanese = "ja", simplifiedChinese = "zh-CN", traditionalChinese = "zh-TW"
+        case japanese = "ja", simplifiedChinese = "zh-CN", traditionalChinese = "zh-TW", korean = "ko"
         /// The menu's choices, Automatic first.
-        static let choices: [GameLocale?] = [nil, .japanese, .simplifiedChinese, .traditionalChinese]
+        static let choices: [GameLocale?] = [nil, .japanese, .simplifiedChinese, .traditionalChinese, .korean]
         /// The language's own name, as Steam's language list shows it.
         var name: String {
             switch self {
             case .japanese: return "日本語"
             case .simplifiedChinese: return "简体中文"
             case .traditionalChinese: return "繁體中文"
+            case .korean: return "한국어 (CP949)"
             }
         }
     }
