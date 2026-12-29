@@ -4766,7 +4766,7 @@ struct LibraryDetail: View {
                 Text("Automatic").tag(LibraryPrefs.GameLocale?.none)
                 ForEach(LibraryPrefs.GameLocale.allCases, id: \.self) { Text(verbatim: $0.name).tag(Optional($0)) }
             } label: {
-                compatLabel(L("Windows language"), L("For Japanese and Chinese games whose text shows as squares or gibberish or overlaps, or that do not start"))
+                compatLabel(L("Windows language"), L("For Japanese, Chinese and Korean games whose text shows as squares or gibberish or overlaps, or that do not start"))
             }
             .padItem("gx-locale", cornerRadius: 12, inset: -6) {
                 let v = padNext(LibraryPrefs.GameLocale.choices, after: bcd.gameLocale); bcd.gameLocale = v; LibraryPrefs.setGameLocale(v, for: entry.windowsPath)

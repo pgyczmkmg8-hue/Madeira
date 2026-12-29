@@ -153,6 +153,7 @@
 		A1000021 /* libwineserver.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A2000020 /* libwineserver.a */; };
 		A1000022 /* nls in Resources */ = {isa = PBXBuildFile; fileRef = A2000021 /* nls */; };
 		A10009A1 /* fonts-ja in Resources */ = {isa = PBXBuildFile; fileRef = A20009A1 /* fonts-ja */; };
+		A1000B78 /* fonts-ko in Resources */ = {isa = PBXBuildFile; fileRef = A2000B78 /* fonts-ko */; };
 		A10009A5 /* fonts-zh in Resources */ = {isa = PBXBuildFile; fileRef = A20009A5 /* fonts-zh */; };
 		A10009A2 /* fonts-arial in Resources */ = {isa = PBXBuildFile; fileRef = A20009A2 /* fonts-arial */; };
 		A10009A4 /* soundfont in Resources */ = {isa = PBXBuildFile; fileRef = A20009A4 /* soundfont */; };
@@ -562,6 +563,7 @@
 		A2000020 /* libwineserver.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libwineserver.a; sourceTree = "<group>"; };
 		A2000021 /* nls */ = {isa = PBXFileReference; lastKnownFileType = folder; path = nls; sourceTree = "<group>"; };
 		A20009A1 /* fonts-ja */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "fonts-ja"; sourceTree = "<group>"; };
+		A2000B78 /* fonts-ko */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "fonts-ko"; sourceTree = "<group>"; };
 		A20009A5 /* fonts-zh */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "fonts-zh"; sourceTree = "<group>"; };
 		A20009A2 /* fonts-arial */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "fonts-arial"; sourceTree = "<group>"; };
 		A20009A4 /* soundfont */ = {isa = PBXFileReference; lastKnownFileType = folder; path = soundfont; sourceTree = "<group>"; };
@@ -1110,6 +1112,7 @@
 				B2000051 /* Madeira JIT.shortcut */,
 				A2000021 /* nls */,
 				A20009A1 /* fonts-ja */,
+				A2000B78 /* fonts-ko */,
 				A20009A5 /* fonts-zh */,
 				A20009A2 /* fonts-arial */,
 				A20009A3 /* fonts-core */,
@@ -1372,6 +1375,7 @@
 			files = (
 				A1000022 /* nls in Resources */,
 				A10009A1 /* fonts-ja in Resources */,
+				A1000B78 /* fonts-ko in Resources */,
 				A10009A5 /* fonts-zh in Resources */,
 				A10009A2 /* fonts-arial in Resources */,
 				A10009A3 /* fonts-core in Resources */,

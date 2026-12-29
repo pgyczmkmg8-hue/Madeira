@@ -73,6 +73,9 @@ else:
             ('nothing chosen: nothing is exported', {}, '- 0 - - -'),
             ('Simplified Chinese', {'MADEIRA_GAME_LOCALE': 'zh-CN'}, 'zh-CN 936 zh_CN.UTF-8 zh_CN.UTF-8 1'),
             ('Traditional Chinese', {'MADEIRA_GAME_LOCALE': 'zh-TW'}, 'zh-TW 950 zh_TW.UTF-8 zh_TW.UTF-8 1'),
+            ('Korean', {'MADEIRA_GAME_LOCALE': 'ko'}, 'ko 949 ko_KR.UTF-8 ko_KR.UTF-8 1'),
+            ('Korean overrides Japanese locale', {'CFG_MADEIRA_GAME_LOCALE': 'ko', 'LC_ALL': 'ja_JP.UTF-8'},
+             'ko 949 ko_KR.UTF-8 ko_KR.UTF-8 1'),
             ('Japanese', {'MADEIRA_GAME_LOCALE': 'ja'}, 'ja 932 ja_JP.UTF-8 ja_JP.UTF-8 1'),
             ('a config line, any case', {'CFG_MADEIRA_GAME_LOCALE': 'ZH-cn'}, 'zh-CN 936 zh_CN.UTF-8 zh_CN.UTF-8 1'),
             ('the older MADEIRA_JAPANESE = 1 is ja', {'CFG_MADEIRA_JAPANESE': '1'}, 'ja 932 ja_JP.UTF-8 ja_JP.UTF-8 1'),
@@ -106,7 +109,8 @@ names = bridge[bridge.index('madeira_game_locale_font_names(const struct madeira
 names = names[:names.index('\n}\n')]
 decode = lambda s: re.sub(r'\\u([0-9A-F]{4})', lambda m: chr(int(m.group(1), 16)), s)
 listed = [decode(n) for n in re.findall(r'@"([^"]+)"', names)]
-for font in ['MS Gothic', 'ＭＳ ゴシック', 'メイリオ', 'SimSun', '宋体', '微软雅黑', 'PMingLiU', '新細明體', 'Microsoft JhengHei', '標楷體']:
+for font in ['MS Gothic', 'ＭＳ ゴシック', 'メイリオ', 'SimSun', '宋体', '微软雅黑', 'PMingLiU', '新細明體', 'Microsoft JhengHei', '標楷體',
+             'Malgun Gothic', '맑은 고딕', '굴림', 'Dotum', '바탕체']:
     check(font in listed, f'{font} is mapped')
 check(len(listed) == len(set(listed)) and all(len(n) < 32 for n in listed), "no name twice, all within Windows' 31 characters")
 check(bridge.index('madeira_game_locale_prefix( prefix );') > 0 and bridge.count('madeira_export_game_locale();') == 1,
@@ -115,7 +119,7 @@ check(bridge.index('madeira_game_locale_prefix( prefix );') > 0 and bridge.count
 prefs, bcd, library = read('LibraryPrefs.swift'), read('LibraryBCD.swift'), read('Library.swift')
 ids = re.findall(r'^    \{ "([\w-]+)",', part, re.M)
 swift = re.search(r'enum GameLocale: String, CaseIterable \{\s*case (.*)', prefs)
-check(ids == ['ja', 'zh-CN', 'zh-TW'] and swift is not None and re.findall(r'= "([^"]+)"', swift.group(1)) == ids,
+check(ids == ['ja', 'zh-CN', 'zh-TW', 'ko'] and swift is not None and re.findall(r'= "([^"]+)"', swift.group(1)) == ids,
       'the app offers the locales WineProcessBridge.m knows')
 check('[windowsPath] == true ? .japanese : nil' in prefs, 'a game with the old Japanese switch on stays Japanese')
 check(prefs.count('japaneseKey, gameLocaleKey') == 2, 'the choice follows a moved or updated game')
@@ -130,4 +134,5 @@ check(library.count('LibraryPrefs.GameLocale.allCases') == 2 and library.count('
 catalog = read('ConfigCatalog.generated.swift')
 check('key: "env.MADEIRA_GAME_LOCALE"' in catalog and 'key: "env.MADEIRA_JAPANESE"' in catalog, 'both lines are in the catalog')
 
+check('("ko", "Korean")' in catalog and 'lc.hasPrefix("ko_KR")' in back, 'Korean catalog entry and locale cleanup')
 sys.exit(1 if failures else 0)

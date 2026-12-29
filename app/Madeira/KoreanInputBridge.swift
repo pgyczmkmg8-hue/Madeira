@@ -34,6 +34,8 @@ final class KoreanInputBridge: UIView, UITextFieldDelegate {
         field.keyboardType = .default
         field.returnKeyType = .done
         field.autocorrectionType = .no
+        field.spellCheckingType = .no
+        field.smartInsertDeleteType = .no
         field.autocapitalizationType = .none
         field.smartQuotesType = .no
         field.smartDashesType = .no
@@ -67,7 +69,12 @@ final class KoreanInputBridge: UIView, UITextFieldDelegate {
     }
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        finish(send: true)
+        // Keep UIKit in charge of this Return event until its callbacks finish.
+        // In particular, never synthesize a second Enter in the Windows app.
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.field.isFirstResponder else { return }
+            self.finish(send: true)
+        }
         return false
     }
 
@@ -79,14 +86,22 @@ final class KoreanInputBridge: UIView, UITextFieldDelegate {
         guard !closing, let host = window else { return }
         closing = true
         if send { field.unmarkText() }
-        let value = (field.text ?? "").precomposedStringWithCanonicalMapping
-        field.resignFirstResponder()
+        let value = field.text ?? ""
+        guard let owner, owner.window === host, !host.isHidden else {
+            removeFromSuperview()
+            return
+        }
+        // Transfer focus before removing the editor. If UIKit refuses, keep the draft.
+        guard owner.becomeFirstResponder() else {
+            closing = false
+            if !field.isFirstResponder { _ = field.becomeFirstResponder() }
+            return
+        }
         removeFromSuperview()
-        guard let owner, owner.window === host, !host.isHidden, owner.becomeFirstResponder(),
-              send, !value.isEmpty else { return }
+        guard send, !value.isEmpty else { return }
         DispatchQueue.main.async { [weak owner, weak host] in
             guard let owner, let host, owner.window === host, owner.isFirstResponder,
-                  !host.isHidden else { return }
+                  !host.isHidden, host.windowScene?.activationState == .foregroundActive else { return }
             HardwareInput.shared.sendComposedText(value)
         }
     }

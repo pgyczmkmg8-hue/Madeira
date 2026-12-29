@@ -776,11 +776,11 @@ struct madeira_game_locale {
 };
 
 static const struct madeira_game_locale madeira_game_locales[] = {
-    { "ko", "ko_KR.UTF-8", { "ko_KR" }, 949, NULL, NULL, NULL },
     { "ja",    "ja_JP.UTF-8", { "ja" },             932, "fonts-ja", "NotoSansJP-Regular.otf", "Noto Sans JP" },
     /* One font for both: Noto Sans SC has every character of GBK and Big5. */
     { "zh-CN", "zh_CN.UTF-8", { "zh_CN", "zh_SG" }, 936, "fonts-zh", "NotoSansSC-Regular.otf", "Noto Sans SC" },
     { "zh-TW", "zh_TW.UTF-8", { "zh_TW", "zh_HK", "zh_MO" }, 950, "fonts-zh", "NotoSansSC-Regular.otf", "Noto Sans SC" },
+    { "ko",    "ko_KR.UTF-8", { "ko_KR" },          949, "fonts-ko", "NotoSansKR-Regular.otf", "Noto Sans KR" },
 };
 
 /* The game's chosen locale, or NULL to follow the device. */
@@ -833,6 +833,11 @@ static NSString *madeira_reg_escape(NSString *s)
 /* The Windows fonts of a language, by their English and their own names. */
 static NSArray<NSString *> *madeira_game_locale_font_names(const struct madeira_game_locale *l)
 {
+    if (!strcmp(l->id, "ko")) return @[
+        @"Malgun Gothic", @"맑은 고딕", @"Gulim", @"굴림", @"GulimChe", @"굴림체",
+        @"Dotum", @"돋움", @"DotumChe", @"돋움체", @"Batang", @"바탕", @"BatangChe", @"바탕체",
+        @"Gungsuh", @"궁서", @"GungsuhChe", @"궁서체",
+    ];
     if (!strcmp(l->id, "ja")) return @[
         @"MS Gothic", @"MS PGothic", @"MS UI Gothic", @"MS Mincho", @"MS PMincho",
         @"\uFF2D\uFF33 \u30B4\u30B7\u30C3\u30AF",          /* ＭＳ ゴシック */
@@ -859,7 +864,7 @@ static NSArray<NSString *> *madeira_game_locale_font_names(const struct madeira_
 static void madeira_game_locale_prefix(NSString *prefix)
 {
     const struct madeira_game_locale *l = madeira_game_locale();
-    if (!l || !l->font_file) return; /* Korean uses game-provided fonts. */
+    if (!l) return;
     extern void ws_log(const char *fmt, ...);
     NSFileManager *fm = [NSFileManager defaultManager];
 
@@ -879,6 +884,9 @@ static void madeira_game_locale_prefix(NSString *prefix)
         BOOL ok = [fm copyItemAtPath:src toPath:dst error:&err];
         ws_log("[game-locale] %s %s C:\\windows\\Fonts", fontFile.UTF8String, ok ? "copied to" : "could NOT be copied to");
     }
+
+    /* Avoid Korean aliases if the fallback couldn't be installed. */
+    if (!strcmp(l->id, "ko") && (!srcSize || [[fm attributesOfItemAtPath:dst error:nil] fileSize] != srcSize)) return;
 
     /* 2. the language's Windows font names → the bundled family (user.reg, HKCU) */
     NSArray<NSString *> *names = madeira_game_locale_font_names(l);

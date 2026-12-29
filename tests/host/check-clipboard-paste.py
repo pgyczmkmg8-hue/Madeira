@@ -21,6 +21,10 @@ assert(text.prefix(9).map(\.vk) == [0x41,0x41,0x30,0x31,0xbd,0xbb,0xdc,0xde,0x0d
 assert(text.prefix(8).map(\.shift) == [false,true,false,true,true,true,false,true])
 assert(text[9].vk == 0 && text[10].vk == 0 && text[11].vk == 0 && text[13].vk == 0)
 assert(PasteText.key(for: "ß") == nil)
+let korean = PasteText.committedLine("\u{1112}\u{1161}\u{11AB}글A\r\n\t\u{8}\u{1b}")
+assert(Array(korean.unicodeScalars.map(\.value)) == [0xd55c, 0xae00, 65])
+assert(strokes(korean).map(\.vk) == [0, 0, 0x41])
+assert(PasteText.committedLine("\r\n\t").isEmpty)
 assert(strokes("").isEmpty && strokes("\0\u{8}\u{1b}").isEmpty)
 assert(strokes(String(repeating: "中A!", count: 10000)).count == 30000)
 var requests = PasteQueue()
@@ -53,19 +57,20 @@ assert(held.wanted(focused: true).isEmpty)
 held.release(0x56); held.release(0x5b)
 held.press(0x41, focused: true)
 assert(held.wanted(focused: true) == [0x41])
-print("PASS: paste text, ASCII symbols/case, CRLF, Chinese, combining marks, emoji, long text, chord and held keys")
+print("PASS: paste text, ASCII symbols/case, CRLF, Korean NFC and control filtering, Chinese, combining marks, emoji, long text, chord and held keys")
 '''
 bridge = (app / 'Winios/Winios.m').read_text()
 queue = bridge[bridge.index('#define WINIOS_RING_SIZE'):bridge.index('static void winios_game_cursor_touch(int x, int y);')]
 driver = (root / 'build/win32u-unix/driver_ios.c').read_text()
 text_driver = driver[driver.index('static void winios_text_key('):driver.index('/* [winios-tree]')]
-drain_input = bridge[bridge.index('static BOOL winios_drain_input(void)'):bridge.index('BOOL winios_pProcessEvents(DWORD mask)')]
+drain_input = bridge[bridge.index('static pthread_key_t g_drain_key;'):bridge.index('BOOL winios_pProcessEvents(DWORD mask)')]
 c = r'''
 #include <assert.h>
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stddef.h>
+#include <stdlib.h>
 #define INPUT_KEYBOARD 1
 #define KEYEVENTF_KEYUP 0x0002
 #define KEYEVENTF_UNICODE 4
@@ -85,7 +90,7 @@ static int NtUserGetKeyState(int vk) { return caps; }
 static int NtUserGetKeyboardLayout(int unused) { return 0; }
 static unsigned int NtUserMapVirtualKeyEx(int vk, int mode, int layout) { return vk + 1; }
 static void ios_foreground_if_none(const char *reason) {}
-static int send_hardware_message(void *window, int flags, const INPUT *input, int unused) {
+static int server_send_hardware_message(void *window, int flags, const INPUT *input, int unused) {
     assert(n < 8192); sent[n++] = *input; return 0;
 }
 '''+text_driver+queue+r'''
@@ -110,7 +115,9 @@ static void *consumer(void *unused) {
     return NULL;
 }
 int main(void) {
-    assert(winios_try_post_text(0x4e2d, 0, 0, 10)); drain();
+    assert(winios_try_post_text(0xd55c, 0, 0, 10)); drain();
+    assert(n == 2); expect_unit(0, 0xd55c);
+    n = 0; assert(winios_try_post_text(0x4e2d, 0, 0, 10)); drain();
     assert(n == 2); expect_unit(0, 0x4e2d);
     n = 0; assert(winios_try_post_text(0x1f600, 0, 0, 10)); drain();
     assert(n == 4); expect_unit(0, 0xd83d); expect_unit(2, 0xde00);

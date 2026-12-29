@@ -1,9 +1,10 @@
-# Japanese and Chinese games
+# Japanese, Chinese and Korean games
 
 Wine takes its Windows language from the iPhone's or iPad's. A game made for
 another language then runs with the wrong code page, and none of the fonts it
 asks for exist:
 
+- **Korean** games can use Windows code page 949 and request Gulim, Dotum or Malgun Gothic.
 - **Japanese** games, visual novels above all, keep their text in Shift-JIS
   (Windows code page 932) and draw it with MS Gothic, MS Mincho or MS UI Gothic;
 - **Chinese** games keep theirs in GBK (936, simplified) or Big5 (950,
@@ -22,7 +23,7 @@ What it looks like:
 ## Turning it on
 
 **Game details › Compatibility › Windows language**, for each game that needs it:
-日本語, 简体中文 or 繁體中文. Choose the language of the game's *text* (a Chinese
+日本語, 简体中文, 繁體中文 or 한국어 (CP949). Choose the language of the game's *text* (a Chinese
 translation of a Japanese game needs Chinese). **Automatic** follows the device.
 It applies the next time the game starts.
 
@@ -33,17 +34,26 @@ game's config** or for every game in `Documents/madeira.cfg`:
 env.MADEIRA_GAME_LOCALE = zh-CN
 ```
 
-The values are `ja`, `zh-CN` and `zh-TW`. `env.MADEIRA_JAPANESE = 1`, from when
+The values are `ko`, `ja`, `zh-CN` and `zh-TW`. `env.MADEIRA_JAPANESE = 1`, from when
 there was only a Japanese switch, still means `ja`.
+
+## Korean input
+
+Enable a Korean keyboard in iOS Settings. Focus a Windows text box and open
+Madeira’s keyboard. Tap **한글 입력**, select Korean with the globe key and
+compose locally. Backspace edits the draft. Tap **전송** or Return to send
+the text once, or **취소** to discard it. Use Enter separately to submit in
+the game. The Windows language option is independent of text entry.
+Games that read only physical keys may ignore Unicode input.
 
 ## What it does
 
 | Part | Effect |
 |---|---|
-| Locale | `LC_ALL` is `ja_JP.UTF-8`, `zh_CN.UTF-8` or `zh_TW.UTF-8`: Wine's system and user locale are that language, so the ANSI and OEM code pages are 932, 936 or 950. An `env.LC_ALL` of the same language already in the game's config is kept (for `zh-TW`, also Hong Kong's and Macau's). |
-| Code page tables | `env.MADEIRA_NLS_EXTRA = 1`: Wine's `c_932.nls`, `c_936.nls` and `c_950.nls` (and the other tables, plus `c_10000.nls`, Mac Roman, which Wine's font code asks for when it reads font names) are loaded from the app's `nls/extra` folder. |
-| Font | The bundled **Noto Sans JP** (Japanese) or **Noto Sans SC** (Chinese) is copied into the prefix's `C:\windows\Fonts`. Both are under the SIL Open Font License 1.1. One Chinese font serves both languages: Noto Sans SC has every Chinese character of GBK and of Big5. |
-| Font names | `HKCU\Software\Wine\Fonts\Replacements` maps the language's Windows fonts onto it, by their English and their own names. Japanese: MS Gothic, MS PGothic, MS UI Gothic, MS Mincho, MS PMincho, Meiryo, Yu Gothic, Yu Mincho (ＭＳ ゴシック, ＭＳ 明朝 …). Chinese: SimSun, NSimSun, SimHei, Microsoft YaHei, DengXian, KaiTi, FangSong, MingLiU, PMingLiU, Microsoft JhengHei, DFKai-SB (宋体, 黑体, 微软雅黑, 新細明體, 標楷體 …). A replacement only applies while no real font of that name is installed, so a game that brings its own fonts keeps them. |
+| Locale | `LC_ALL` is `ja_JP.UTF-8`, `zh_CN.UTF-8` or `zh_TW.UTF-8`: Wine's system and user locale are that language, so the ANSI and OEM code pages are 932, 936 or 950. Korean uses ko_KR.UTF-8 and code page 949. An `env.LC_ALL` of the same language already in the game's config is kept (for `zh-TW`, also Hong Kong's and Macau's). |
+| Code page tables | `env.MADEIRA_NLS_EXTRA = 1`: Wine's `c_949.nls`, `c_932.nls`, `c_936.nls` and `c_950.nls` (and the other tables, plus `c_10000.nls`, Mac Roman, which Wine's font code asks for when it reads font names) are loaded from the app's `nls/extra` folder. |
+| Font | The bundled **Noto Sans KR** (Korean), **Noto Sans JP** (Japanese) or **Noto Sans SC** (Chinese) is copied into the prefix's `C:\windows\Fonts`. All are under the SIL Open Font License 1.1. One Chinese font serves both languages: Noto Sans SC has every Chinese character of GBK and of Big5. |
+| Font names | `HKCU\Software\Wine\Fonts\Replacements` maps the language's Windows fonts onto it, by their English and their own names. Korean: Malgun Gothic, Gulim, Dotum, Batang, Gungsuh and their Korean names. Japanese: MS Gothic, MS PGothic, MS UI Gothic, MS Mincho, MS PMincho, Meiryo, Yu Gothic, Yu Mincho (ＭＳ ゴシック, ＭＳ 明朝 …). Chinese: SimSun, NSimSun, SimHei, Microsoft YaHei, DengXian, KaiTi, FangSong, MingLiU, PMingLiU, Microsoft JhengHei, DFKai-SB (宋体, 黑体, 微软雅黑, 新細明體, 標楷體 …). A replacement only applies while no real font of that name is installed, so a game that brings its own fonts keeps them. |
 
 The font and the font names stay in the prefix once written. Other games only
 see them when they ask for one of those names or draw text of that language. The

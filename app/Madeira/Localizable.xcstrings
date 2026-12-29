@@ -51681,42 +51681,42 @@
         }
       }
     },
-    "For Japanese and Chinese games whose text shows as squares or gibberish or overlaps, or that do not start": {
+    "For Japanese, Chinese and Korean games whose text shows as squares or gibberish or overlaps, or that do not start": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für japanische und chinesische Spiele, deren Text als Kästchen oder Kauderwelsch erscheint oder überlappt oder die nicht starten"
+            "value": "Für japanische, chinesische und koreanische Spiele, deren Text als Kästchen oder Kauderwelsch erscheint oder überlappt oder die nicht starten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para juegos japoneses y chinos cuyo texto sale como cuadros o símbolos raros o se superpone, o que no arrancan"
+            "value": "Para juegos japoneses, chinos y coreanos cuyo texto sale como cuadros o símbolos raros o se superpone, o que no arrancan"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "글자가 네모나 깨진 문자로 보이거나 겹치는, 또는 시작되지 않는 일본어·중국어 게임용"
+            "value": "한국어·일본어·중국어 게임에서 글자가 깨지거나 겹칠 때, 또는 게임이 시작되지 않을 때 설정하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para jogos japoneses e chineses cujo texto aparece como quadrados ou símbolos estranhos ou se sobrepõe, ou que não iniciam"
+            "value": "Para jogos japoneses, chineses e coreanos cujo texto aparece como quadrados ou símbolos estranhos ou se sobrepõe, ou que não iniciam"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для японских и китайских игр, которые не запускаются или текст которых показывается квадратами или кракозябрами либо накладывается"
+            "value": "Для японских, китайских и корейских игр, которые не запускаются или текст которых показывается квадратами или кракозябрами либо накладывается"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "适用于文字显示为方块或乱码、叠在一起，或无法启动的日文和中文游戏"
+            "value": "适用于文字显示为方块或乱码、叠在一起，或无法启动的日文、中文和韩文游戏"
           }
         }
       }

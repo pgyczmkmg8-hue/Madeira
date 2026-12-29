@@ -116,6 +116,13 @@ struct PasteText {
         return min(100, max(1, value)) / 1000
     }
 
+    /// Single-line composition must never send Enter, Tab or Backspace to the guest.
+    static func committedLine(_ text: String) -> String {
+        text.precomposedStringWithCanonicalMapping
+            .components(separatedBy: CharacterSet.controlCharacters.union(.newlines))
+            .joined()
+    }
+
     init(_ text: String) {
         scalars = text.replacingOccurrences(of: "\r\n", with: "\n")
             .replacingOccurrences(of: "\r", with: "\n").unicodeScalars.makeIterator()
@@ -1459,7 +1466,7 @@ final class HardwareInput: ObservableObject {
     // Use the existing paced Unicode queue without accessing UIPasteboard.
     func sendComposedText(_ text: String) {
         refreshFocus("composition")
-        paste(text)
+        paste(PasteText.committedLine(text))
     }
 
     var canPaste: Bool { !LibraryModel.shared.menu && computeBaseFocus() && !typingElsewhere() }

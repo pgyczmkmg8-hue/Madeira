@@ -2099,12 +2099,12 @@ OVERLAY = {
                         "table that was not found. Read at every request."},
     "env.MADEIRA_GAME_LOCALE": {"category": "Wine core (ntdll)", "title": "Windows language", "kind": "choice", "default": "",
                 "choices": [("", "Automatic (default)"), ("ja", "Japanese"), ("zh-CN", "Chinese (Simplified)"),
-                            ("zh-TW", "Chinese (Traditional)")],
+                            ("zh-TW", "Chinese (Traditional)"), ("ko", "Korean")],
                 "note": "Unset: Windows' language follows the device's. Otherwise the game runs with that system and user "
-                        "locale (LC_ALL) and its ANSI and OEM code page (932, 936 or 950), with the extra code page tables "
+                        "locale (LC_ALL) and its ANSI and OEM code page (932, 936, 949 or 950), with the extra code page tables "
                         "(env.MADEIRA_NLS_EXTRA), and a font of that language is installed in C:\\windows\\Fonts with the "
                         "language's Windows fonts (MS Gothic, SimSun, Microsoft YaHei, PMingLiU and others) mapped onto it. "
-                        "For Japanese and Chinese games whose text shows as squares or gibberish or overlaps, or that do not "
+                        "For Japanese, Chinese and Korean games whose text shows as squares or gibberish or overlaps, or that do not "
                         "start: choose the language of the game's text. Game details › Compatibility › Windows language sets "
                         "it for one game. Logged as [game-locale]. Read at session start."},
     "env.MADEIRA_JAPANESE": {"category": "Wine core (ntdll)", "title": "Japanese locale and fonts", "kind": "bool", "default": "0",
